@@ -1,0 +1,15 @@
+{
+  "name": "Cohort",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "description": "e.g. Cohort 1 — Spring 2026" },
+    "start_date": { "type": "string", "format": "date" },
+    "end_date": { "type": "string", "format": "date" },
+    "status": {
+      "type": "string",
+      "enum": ["recruiting", "active", "completed"],
+      "default": "recruiting"
+    }
+  },
+  "required": ["name", "start_date", "end_date"]
+}

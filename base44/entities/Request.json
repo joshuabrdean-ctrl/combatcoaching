@@ -1,0 +1,19 @@
+{
+  "name": "Request",
+  "type": "object",
+  "properties": {
+    "participant_id": { "type": "string", "description": "Link to Participant" },
+    "type": {
+      "type": "string",
+      "enum": ["travel", "foodbank", "general", "cohort2", "volunteering"]
+    },
+    "note": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["new", "seen", "actioned"],
+      "default": "new"
+    },
+    "date_submitted": { "type": "string", "format": "date-time" }
+  },
+  "required": ["participant_id", "type"]
+}

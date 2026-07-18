@@ -1,0 +1,12 @@
+{
+  "name": "Announcement",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "body": { "type": "string" },
+    "cohort_id": { "type": "string", "description": "Link to Cohort; empty = everyone" },
+    "date_posted": { "type": "string", "format": "date-time" },
+    "urgent": { "type": "boolean", "default": false }
+  },
+  "required": ["title", "body"]
+}

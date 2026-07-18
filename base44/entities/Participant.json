@@ -1,0 +1,17 @@
+{
+  "name": "Participant",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "description": "Full name" },
+    "phone": { "type": "string", "description": "Phone number, digits only — used to sign in" },
+    "email": { "type": "string", "format": "email", "description": "Optional email" },
+    "cohort_id": { "type": "string", "description": "Link to Cohort" },
+    "status": {
+      "type": "string",
+      "enum": ["active", "completed", "withdrawn", "alumni-volunteer"],
+      "default": "active"
+    },
+    "pin": { "type": "string", "description": "4-digit sign-in PIN" }
+  },
+  "required": ["name", "phone", "pin"]
+}

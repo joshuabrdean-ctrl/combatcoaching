@@ -1,0 +1,20 @@
+{
+  "name": "Session",
+  "type": "object",
+  "properties": {
+    "date_time": { "type": "string", "format": "date-time" },
+    "cohort_id": { "type": "string", "description": "Link to Cohort" },
+    "type": {
+      "type": "string",
+      "enum": ["Striking/MMA", "BJJ", "Extended Friday"]
+    },
+    "location": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["confirmed", "cancelled", "rescheduled", "moved"],
+      "default": "confirmed"
+    },
+    "notes": { "type": "string", "description": "Shown to participants" }
+  },
+  "required": ["date_time", "cohort_id", "type", "location"]
+}
