@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '@/Layout';
 import { Card, Button, Input, Spinner } from '@/components/ui';
-import { Participant } from '@/api/entities';
+import { changePin } from '@/api/functions';
 import { useParticipant, logoutParticipant } from '@/auth/participantAuth';
 
 export default function Profile() {
@@ -17,10 +17,6 @@ export default function Profile() {
   async function handlePinChange(e) {
     e.preventDefault();
     setMessage(null);
-    if (String(participant.pin) !== currentPin) {
-      setMessage({ ok: false, text: "That current PIN isn't right. Try again." });
-      return;
-    }
     if (!/^\d{4}$/.test(newPin)) {
       setMessage({ ok: false, text: 'Your new PIN must be 4 numbers.' });
       return;
@@ -31,13 +27,17 @@ export default function Profile() {
     }
     setBusy(true);
     try {
-      await Participant.update(participant.id, { pin: newPin });
-      participant.pin = newPin;
-      setMessage({ ok: true, text: 'PIN changed. Use the new one next time you sign in.' });
-      setShowPinForm(false);
-      setCurrentPin('');
-      setNewPin('');
-      setConfirmPin('');
+      // Current PIN is checked server-side (functions/changePin.js).
+      const res = await changePin({ participantId: participant.id, currentPin, newPin });
+      if (res?.data?.ok) {
+        setMessage({ ok: true, text: 'PIN changed. Use the new one next time you sign in.' });
+        setShowPinForm(false);
+        setCurrentPin('');
+        setNewPin('');
+        setConfirmPin('');
+      } else {
+        setMessage({ ok: false, text: "That current PIN isn't right. Try again." });
+      }
     } catch {
       setMessage({ ok: false, text: "That didn't save. Try again." });
     } finally {

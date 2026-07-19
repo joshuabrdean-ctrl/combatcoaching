@@ -13,9 +13,11 @@ export default function Login() {
     setError('');
     setBusy(true);
     try {
-      const participant = await loginWithPhonePin(phone, pin);
-      if (participant) {
+      const res = await loginWithPhonePin(phone, pin);
+      if (res.participant) {
         window.location.href = '/';
+      } else if (res.error === 'locked') {
+        setError(`Too many tries. Wait ${res.minutes} minutes, then try again.`);
       } else {
         setError("That phone number and PIN don't match. Check and try again.");
       }

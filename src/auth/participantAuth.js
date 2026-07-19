@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Participant, Cohort } from '@/api/entities';
+import { Cohort } from '@/api/entities';
+import { participantLogin, getParticipant } from '@/api/functions';
 
 const STORAGE_KEY = 'openmat_participant_id';
 
@@ -7,15 +8,26 @@ export function normalisePhone(phone) {
   return (phone || '').replace(/[\s()-]/g, '');
 }
 
-// Phone + 4-digit PIN sign-in. Returns the participant record or null.
+// Phone + 4-digit PIN sign-in, verified server-side (functions/participantLogin.js)
+// so PINs never reach the browser. Returns:
+//   { participant }                      on success
+//   { error: 'invalid' }                 wrong phone/PIN
+//   { error: 'locked', minutes }         too many wrong attempts
 export async function loginWithPhonePin(phone, pin) {
   const clean = normalisePhone(phone);
-  if (!clean || !/^\d{4}$/.test(pin)) return null;
-  const matches = await Participant.filter({ phone: clean });
-  const found = (matches || []).find((p) => String(p.pin) === pin);
-  if (!found) return null;
-  localStorage.setItem(STORAGE_KEY, found.id);
-  return found;
+  if (!clean || !/^\d{4}$/.test(pin)) return { error: 'invalid' };
+  try {
+    const res = await participantLogin({ phone: clean, pin });
+    const p = res?.data?.participant;
+    if (!p) return { error: 'invalid' };
+    localStorage.setItem(STORAGE_KEY, p.id);
+    return { participant: p };
+  } catch (err) {
+    if (err?.response?.status === 429) {
+      return { error: 'locked', minutes: err.response?.data?.retryMinutes || 15 };
+    }
+    throw err;
+  }
 }
 
 export function logoutParticipant() {
@@ -26,8 +38,8 @@ export async function currentParticipant() {
   const id = localStorage.getItem(STORAGE_KEY);
   if (!id) return null;
   try {
-    const matches = await Participant.filter({ id });
-    return (matches && matches[0]) || null;
+    const res = await getParticipant({ participantId: id });
+    return res?.data?.participant || null;
   } catch {
     return null;
   }

@@ -3,7 +3,9 @@ import { Card } from './ui';
 import { Attendance } from '@/api/entities';
 
 // "Are you attending?" Yes/No for the participant's next session.
-// One Attendance record per participant+session; tapping again changes the answer.
+// Attendance is create-only for participants (updates are admin-only), so
+// changing an answer creates a new record; the latest one per
+// participant+session is the answer that counts.
 export default function AttendanceCard({ participant, session }) {
   const [record, setRecord] = useState(null);
   const [loaded, setLoaded] = useState(false);
@@ -36,10 +38,8 @@ export default function AttendanceCard({ participant, session }) {
         attended: attending,
         date_marked: new Date().toISOString(),
       };
-      const saved = record
-        ? await Attendance.update(record.id, data)
-        : await Attendance.create(data);
-      setRecord(saved && saved.id ? saved : { ...(record || {}), ...data });
+      const saved = await Attendance.create(data);
+      setRecord(saved && saved.id ? saved : data);
     } finally {
       setSaving(false);
     }
