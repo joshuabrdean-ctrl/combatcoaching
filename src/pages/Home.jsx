@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '@/Layout';
 import SessionCard from '@/components/SessionCard';
+import AttendanceCard from '@/components/AttendanceCard';
 import { Card, Spinner } from '@/components/ui';
 import { Session, Announcement } from '@/api/entities';
 import { useParticipant } from '@/auth/participantAuth';
@@ -60,7 +61,14 @@ export default function Home() {
       <div>
         <h2 className="font-bold text-slate-700 mb-2">Your next session</h2>
         {nextSession ? (
-          <SessionCard session={nextSession} highlight />
+          <>
+            <SessionCard session={nextSession} highlight />
+            {nextSession.status !== 'cancelled' && (
+              <div className="mt-3">
+                <AttendanceCard participant={participant} session={nextSession} />
+              </div>
+            )}
+          </>
         ) : (
           <Card>
             <p className="text-slate-600">

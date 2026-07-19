@@ -6,6 +6,7 @@ export const Session = base44.entities.Session;
 export const Announcement = base44.entities.Announcement;
 export const Request = base44.entities.Request;
 export const Resource = base44.entities.Resource;
+export const Attendance = base44.entities.Attendance;
 
 // Base44 built-in auth — used by staff only.
 export const User = base44.auth;

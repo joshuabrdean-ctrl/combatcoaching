@@ -19,8 +19,9 @@ Built in Base44's GitHub-export format: **Vite + React + Tailwind + `@base44/sdk
 ## Connecting to Base44
 
 1. Create an app called **The Open Mat** at [base44.com](https://base44.com).
-2. In the app's **Data** section, create the six entities using the JSON schemas
-   in `base44/entities/` (Participant, Cohort, Session, Announcement, Request, Resource).
+2. In the app's **Data** section, create the seven entities using the JSON schemas
+   in `base44/entities/` (Participant, Cohort, Session, Announcement, Request,
+   Resource, Attendance).
 3. Copy the App ID from **Settings** into `.env` (see `.env.example`).
 4. Connect this GitHub repo via Base44's GitHub integration, or run locally:
    ```bash
@@ -49,6 +50,9 @@ the Base44 dashboard so the app works without login for participant data:
   writable by admins only — *except* Participant updates (PIN change) and
   Request creation, which participants do from the app.
 - **Request**: creatable by everyone; read/update by admins only.
+- **Attendance**: creatable and updatable by everyone (participants answer
+  "Are you attending?" from the app without logging in); staff read the
+  answers in the Sessions manager.
 
 Keep the data minimal — first names, phone numbers, and session times only.
 Don't store anything sensitive in notes fields. PINs gate convenience, not
@@ -66,7 +70,8 @@ secrets: treat this app's data as "would be fine on a noticeboard".
 
 ## Views
 
-**Participants** (`/`): Home (next session, urgent banner, quick links) ·
+**Participants** (`/`): Home (next session, "Are you attending?" Yes/No,
+urgent banner, quick links) ·
 Schedule · News · Ask for support · Useful links · Profile (PIN change, sign out).
 
 **Staff** (`/staff`): Sessions manager · Announcements manager (urgent toggle) ·

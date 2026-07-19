@@ -1,0 +1,17 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "participant": { "type": "string", "description": "Link to Participant" },
+    "participant_name": { "type": "string", "description": "Copied so staff can read the list without a join" },
+    "session": { "type": "string", "description": "Link to Session" },
+    "session_date": { "type": "string", "format": "date-time" },
+    "attended": {
+      "type": "boolean",
+      "default": false,
+      "description": "The participant's Yes/No answer to \"Are you attending?\""
+    },
+    "date_marked": { "type": "string", "format": "date-time" }
+  },
+  "required": ["participant", "session", "attended"]
+}
