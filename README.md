@@ -1,3 +1,19 @@
+# Combat Coaching CIC — Base44 apps
+
+Two Base44 apps live in this workspace:
+
+| App | Base44 app ID | Purpose |
+|---|---|---|
+| **Combat Coaching CIC website** | `6a5c94f1cdd0404b649059b8` | Public website: programmes, impact, referrals, work-with-us, policies, news, contact — with a secure admin area for referrals and content. Built and edited in the [Base44 Editor](https://app.base44.com/apps/6a5c94f1cdd0404b649059b8/editor/preview). |
+| **The Open Mat** | `6a5ba9a1982c493650740adc` | Participant + staff app for the Open Mat programme (source in this repo, below). |
+
+The website is managed directly in Base44 (its source is not exported to this
+repo). The organisation logos still need to be uploaded in the Base44 Editor —
+they are the black/white "COMBAT COACHING" wordmarks with the martial-artist
+silhouette in the letter O.
+
+---
+
 # The Open Mat
 
 A simple, mobile-first app for a combat-sports coaching programme (16–24 audience).
